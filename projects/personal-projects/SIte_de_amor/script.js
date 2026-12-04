@@ -388,6 +388,22 @@ async function detectPhotoDate(file) {
     return '';
 }
 
+async function buildSelectedPhotosList(files) {
+    const fileArray = Array.from(files || []);
+
+    return Promise.all(
+        fileArray.map(async (file, index) => {
+            const detectedDate = await detectPhotoDate(file);
+            return {
+                id: `${Date.now()}-${index}`,
+                file,
+                date: detectedDate || '',
+                desc: ''
+            };
+        })
+    );
+}
+
 const photoFileInput = document.getElementById('photo-file');
 const photoDateInput = document.getElementById('photo-date');
 
